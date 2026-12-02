@@ -186,6 +186,10 @@ class AIService {
             return sendGenericOpenAIPrompt(text: text, model: model, apiKey: apiKey, endpoint: endpoint)
         case .ollamaCloud:
             return sendOllamaCloudPrompt(text: text, model: model, apiKey: apiKey)
+        case .codexCLI, .claudeCode:
+            return CLIProviderService.shared.sendPrompt(tool: provider.cliTool!, text: text, systemPrompt: nil, model: model)
+                .map { self.processAIResponse($0) }
+                .eraseToAnyPublisher()
         }
     }
     
@@ -228,6 +232,10 @@ class AIService {
             return sendGenericOpenAIPrompt(text: text, systemPrompt: systemPrompt, model: model, apiKey: apiKey, endpoint: endpoint)
         case .ollamaCloud:
             return sendOllamaCloudPrompt(text: text, systemPrompt: systemPrompt, model: model, apiKey: apiKey)
+        case .codexCLI, .claudeCode:
+            return CLIProviderService.shared.sendPrompt(tool: provider.cliTool!, text: text, systemPrompt: systemPrompt, model: model)
+                .map { self.processAIResponse($0) }
+                .eraseToAnyPublisher()
         }
     }
     
@@ -268,6 +276,8 @@ class AIService {
             return fetchGenericOpenAIModels(apiKey: apiKey, endpoint: endpoint, onlyFreeModels: onlyFreeModels)
         case .ollamaCloud:
             return fetchOllamaCloudModels(apiKey: apiKey)
+        case .codexCLI, .claudeCode:
+            return CLIProviderService.shared.fetchModels(tool: provider.cliTool!)
         }
     }
     

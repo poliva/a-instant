@@ -43,6 +43,8 @@ class SettingsViewModel: ObservableObject {
     @Published var lmStudioModel: String = ""
     @Published var opencodeZenModel: String = ""
     @Published var openRouterModel: String = ""
+    @Published var codexCLIModel: String = ""
+    @Published var claudeCodeModel: String = ""
     
     @Published var availableModels: [String] = []
     @Published var isLoadingModels: Bool = false
@@ -133,6 +135,8 @@ class SettingsViewModel: ObservableObject {
         lmStudioModel = UserDefaults.standard.string(forKey: UserDefaultsKeys.lmStudioModel) ?? ""
         opencodeZenModel = UserDefaults.standard.string(forKey: UserDefaultsKeys.opencodeZenModel) ?? ""
         openRouterModel = UserDefaults.standard.string(forKey: UserDefaultsKeys.openRouterModel) ?? ""
+        codexCLIModel = UserDefaults.standard.string(forKey: UserDefaultsKeys.codexCLIModel) ?? ""
+        claudeCodeModel = UserDefaults.standard.string(forKey: UserDefaultsKeys.claudeCodeModel) ?? ""
         
         // Load saved prompts
         if let data = UserDefaults.standard.data(forKey: UserDefaultsKeys.savedPrompts) {
@@ -210,6 +214,8 @@ class SettingsViewModel: ObservableObject {
         UserDefaults.standard.set(lmStudioModel, forKey: UserDefaultsKeys.lmStudioModel)
         UserDefaults.standard.set(opencodeZenModel, forKey: UserDefaultsKeys.opencodeZenModel)
         UserDefaults.standard.set(openRouterModel, forKey: UserDefaultsKeys.openRouterModel)
+        UserDefaults.standard.set(codexCLIModel, forKey: UserDefaultsKeys.codexCLIModel)
+        UserDefaults.standard.set(claudeCodeModel, forKey: UserDefaultsKeys.claudeCodeModel)
         
         // Save prompts
         do {
@@ -318,6 +324,8 @@ class SettingsViewModel: ObservableObject {
                 isLoadingModels = false
                 return
             }
+        case .codexCLI, .claudeCode:
+            apiKey = "" // Auth comes from the CLI's own login
         }
         
         var onlyFreeModels = false
@@ -399,6 +407,7 @@ class SettingsViewModel: ObservableObject {
         case .opencodeZen: return opencodeZenKey.isEmpty ? "public" : opencodeZenKey
         case .openRouter: return openRouterKey
         case .ollamaCloud: return ollamaCloudKey
+        case .codexCLI, .claudeCode: return ""
         }
     }
     
@@ -430,6 +439,10 @@ class SettingsViewModel: ObservableObject {
             return openRouterModel
         case .ollamaCloud:
             return ollamaCloudModel
+        case .codexCLI:
+            return codexCLIModel
+        case .claudeCode:
+            return claudeCodeModel
         }
     }
     
@@ -490,6 +503,12 @@ class SettingsViewModel: ObservableObject {
         case .ollamaCloud:
             ollamaCloudModel = model
             UserDefaults.standard.set(model, forKey: UserDefaultsKeys.ollamaCloudModel)
+        case .codexCLI:
+            codexCLIModel = model
+            UserDefaults.standard.set(model, forKey: UserDefaultsKeys.codexCLIModel)
+        case .claudeCode:
+            claudeCodeModel = model
+            UserDefaults.standard.set(model, forKey: UserDefaultsKeys.claudeCodeModel)
         }
     }
     

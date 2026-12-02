@@ -18,6 +18,7 @@
         1A2B3C4D5E6F7890ABCDEF11 /* PromptViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A2B3C4D5E6F7890ABCDEF12 /* PromptViewModel.swift */; };
         1A2B3C4D5E6F7890ABCDEF13 /* SettingsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A2B3C4D5E6F7890ABCDEF14 /* SettingsViewModel.swift */; };
         1A2B3C4D5E6F7890ABCDEF15 /* AIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A2B3C4D5E6F7890ABCDEF16 /* AIService.swift */; };
+        1A2B3C4D5E6F7890ABCDCF01 /* CLIProviderService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A2B3C4D5E6F7890ABCDCF02 /* CLIProviderService.swift */; };
         1A2B3C4D5E6F7890ABCDEF17 /* PromptWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A2B3C4D5E6F7890ABCDEF18 /* PromptWindowController.swift */; };
         1A2B3C4D5E6F7890ABCDEF1Z /* Logger.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A2B3C4D5E6F7890ABCDEF2Z /* Logger.swift */; };
         1A2B3C4D5E6F7890ABCDEF3Z /* UpdateChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A2B3C4D5E6F7890ABCDEF4Z /* UpdateChecker.swift */; };
@@ -38,6 +39,7 @@
         1A2B3C4D5E6F7890ABCDEF12 /* PromptViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PromptViewModel.swift; sourceTree = "<group>"; };
         1A2B3C4D5E6F7890ABCDEF14 /* SettingsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsViewModel.swift; sourceTree = "<group>"; };
         1A2B3C4D5E6F7890ABCDEF16 /* AIService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIService.swift; sourceTree = "<group>"; };
+        1A2B3C4D5E6F7890ABCDCF02 /* CLIProviderService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CLIProviderService.swift; sourceTree = "<group>"; };
         1A2B3C4D5E6F7890ABCDEF18 /* PromptWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PromptWindowController.swift; sourceTree = "<group>"; };
         1A2B3C4D5E6F7890ABCDEF19 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
         1A2B3C4D5E6F7890ABCDEF1X /* A-Instant.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "A-Instant.entitlements"; sourceTree = "<group>"; };
@@ -126,6 +128,7 @@
             isa = PBXGroup;
             children = (
                 1A2B3C4D5E6F7890ABCDEF16 /* AIService.swift */,
+                1A2B3C4D5E6F7890ABCDCF02 /* CLIProviderService.swift */,
                 1A2B3C4D5E6F7890ABCDEF4Z /* UpdateChecker.swift */,
             );
             path = Services;
@@ -225,6 +228,7 @@
                 1A2B3C4D5E6F7890ABCDEF11 /* PromptViewModel.swift in Sources */,
                 1A2B3C4D5E6F7890ABCDEF13 /* SettingsViewModel.swift in Sources */,
                 1A2B3C4D5E6F7890ABCDEF15 /* AIService.swift in Sources */,
+                1A2B3C4D5E6F7890ABCDCF01 /* CLIProviderService.swift in Sources */,
                 1A2B3C4D5E6F7890ABCDEF17 /* PromptWindowController.swift in Sources */,
                 1A2B3C4D5E6F7890ABCDEF1Z /* Logger.swift in Sources */,
                 1A2B3C4D5E6F7890ABCDEF3Z /* UpdateChecker.swift in Sources */,

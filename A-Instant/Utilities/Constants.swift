@@ -40,6 +40,10 @@ struct UserDefaultsKeys {
     static let openRouterEndpoint = "openRouterEndpoint"
     static let ollamaCloudKey = "ollamaCloudKey"
     static let ollamaCloudModel = "ollamaCloudModel"
+    static let codexCLIModel = "codexCLIModel"
+    static let claudeCodeModel = "claudeCodeModel"
+    static let codexCLIKey = "codexCLIKey" // unused: auth comes from `codex login`
+    static let claudeCodeKey = "claudeCodeKey" // unused: auth comes from Claude Code's login
     
     // Cached model lists
     static let cachedOpenAIModels = "cachedOpenAIModels"
@@ -55,6 +59,8 @@ struct UserDefaultsKeys {
     static let cachedOpencodeZenModels = "cachedOpencodeZenModels"
     static let cachedOpenRouterModels = "cachedOpenRouterModels"
     static let cachedOllamaCloudModels = "cachedOllamaCloudModels"
+    static let cachedCodexCLIModels = "cachedCodexCLIModels"
+    static let cachedClaudeCodeModels = "cachedClaudeCodeModels"
     static let opencodeZenOnlyFreeModels = "opencodeZenOnlyFreeModels"
     static let openRouterOnlyFreeModels = "openRouterOnlyFreeModels"
 }
@@ -73,6 +79,17 @@ enum AIProvider: String, CaseIterable, Identifiable {
     case opencodeZen = "Opencode Zen"
     case openRouter = "OpenRouter"
     case ollamaCloud = "Ollama Cloud"
+    case codexCLI = "Codex CLI (ChatGPT login)"
+    case claudeCode = "Claude Code (Claude login)"
+    
+    /// Providers that run a locally installed CLI and reuse its existing login.
+    var cliTool: CLIProviderService.Tool? {
+        switch self {
+        case .codexCLI: return .codex
+        case .claudeCode: return .claude
+        default: return nil
+        }
+    }
     
     var id: String { self.rawValue }
     
@@ -91,6 +108,8 @@ enum AIProvider: String, CaseIterable, Identifiable {
         case .opencodeZen: return UserDefaultsKeys.opencodeZenKey
         case .openRouter: return UserDefaultsKeys.openRouterKey
         case .ollamaCloud: return UserDefaultsKeys.ollamaCloudKey
+        case .codexCLI: return UserDefaultsKeys.codexCLIKey
+        case .claudeCode: return UserDefaultsKeys.claudeCodeKey
         }
     }
     
@@ -109,6 +128,8 @@ enum AIProvider: String, CaseIterable, Identifiable {
         case .opencodeZen: return UserDefaultsKeys.opencodeZenModel
         case .openRouter: return UserDefaultsKeys.openRouterModel
         case .ollamaCloud: return UserDefaultsKeys.ollamaCloudModel
+        case .codexCLI: return UserDefaultsKeys.codexCLIModel
+        case .claudeCode: return UserDefaultsKeys.claudeCodeModel
         }
     }
     
@@ -127,6 +148,8 @@ enum AIProvider: String, CaseIterable, Identifiable {
         case .opencodeZen: return UserDefaultsKeys.cachedOpencodeZenModels
         case .openRouter: return UserDefaultsKeys.cachedOpenRouterModels
         case .ollamaCloud: return UserDefaultsKeys.cachedOllamaCloudModels
+        case .codexCLI: return UserDefaultsKeys.cachedCodexCLIModels
+        case .claudeCode: return UserDefaultsKeys.cachedClaudeCodeModels
         }
     }
     

@@ -247,7 +247,9 @@ struct SettingsView: View {
             Divider()
                 .padding(.vertical, 10)
             
-            if viewModel.selectedProvider == .ollama {
+            if let tool = viewModel.selectedProvider.cliTool {
+                cliProviderSection(tool)
+            } else if viewModel.selectedProvider == .ollama {
                 Text("Ollama Endpoint")
                     .font(.headline)
                 
@@ -723,6 +725,54 @@ struct SettingsView: View {
         .padding()
     }
     
+    @ViewBuilder
+    private func cliProviderSection(_ tool: CLIProviderService.Tool) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("Sign-in")
+                .font(.headline)
+
+            if let path = CLIProviderService.shared.executablePath(for: tool) {
+                HStack(spacing: 6) {
+                    Image(systemName: "checkmark.circle.fill")
+                        .foregroundColor(.green)
+                    Text("Using \(tool.displayName) at \(path)")
+                        .font(.caption)
+                        .textSelection(.enabled)
+                }
+                Text("No API key needed. A-Instant runs \(tool.displayName) locally and uses the account it's already signed in to, so requests count against that subscription. Refresh the model list to verify the login.")
+                    .font(.caption)
+                    .foregroundColor(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            } else {
+                HStack(spacing: 6) {
+                    Image(systemName: "exclamationmark.triangle.fill")
+                        .foregroundColor(.orange)
+                    Text("\(tool.displayName) not found")
+                        .font(.caption)
+                }
+                Text(tool.installHint)
+                    .font(.caption)
+                    .foregroundColor(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+
+            Button(action: {
+                if let url = apiKeyManagementURL() {
+                    NSWorkspace.shared.open(url)
+                }
+            }) {
+                HStack(spacing: 2) {
+                    Text("About \(tool.displayName)")
+                        .font(.caption)
+                    Image(systemName: "arrow.up.right.square")
+                        .font(.caption)
+                }
+            }
+            .buttonStyle(PlainButtonStyle())
+            .foregroundColor(.accentColor)
+        }
+    }
+
     private func apiKeyBinding() -> Binding<String> {
         switch viewModel.selectedProvider {
         case .openAI:
@@ -751,6 +801,8 @@ struct SettingsView: View {
             return $viewModel.openRouterKey
         case .ollamaCloud:
             return $viewModel.ollamaCloudKey
+        case .codexCLI, .claudeCode:
+            return .constant("")
         }
     }
     
@@ -782,6 +834,10 @@ struct SettingsView: View {
             return URL(string: "https://openrouter.ai/keys")
         case .ollamaCloud:
             return URL(string: "https://ollama.com/settings/keys")
+        case .codexCLI:
+            return URL(string: "https://developers.openai.com/codex/cli")
+        case .claudeCode:
+            return URL(string: "https://claude.com/claude-code")
         }
     }
     

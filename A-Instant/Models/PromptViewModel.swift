@@ -60,7 +60,13 @@ class PromptViewModel: ObservableObject {
     func loadAvailableProviders() {
         availableProviders = AIProvider.allCases.filter { provider in
             let modelKey = provider.modelUserDefaultsKey
-            
+
+            // CLI providers (Codex, Claude Code) authenticate through the CLI's own login,
+            // so they're available once a model has been picked for them in Settings.
+            if provider.cliTool != nil {
+                return !(UserDefaults.standard.string(forKey: modelKey) ?? "").isEmpty
+            }
+
             // For providers that use endpoint instead of API key (e.g., Ollama, LM Studio)
             if provider.usesEndpointInsteadOfKey {
                 guard let endpointKey = provider.endpointUserDefaultsKey else { return false }
